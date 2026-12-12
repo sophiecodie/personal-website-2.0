@@ -18,6 +18,10 @@ const dims = (i: number) => DIMS[i % DIMS.length];
 const landed = LANDED.length === N ? LANDED : projects.map((_, i) => i);
 const key = (i: number) => projects[i].sort * 100 + i;
 const LIGHT = new Set(["#d9c7a8", "#c9a3a6"]);
+// Sophie's hand-drawn lamp stands at the left end of the shelf (unscaled px; the art is 311 × 597).
+const LAMP_H = 170;
+const LAMP_W = Math.round((LAMP_H * 311) / 597);
+const LAMP_GAP = 18;
 
 /** Act II: projects as books. Pick a sort; the shelf replays it once, then rests. */
 export default function Library() {
@@ -91,11 +95,12 @@ export default function Library() {
 
   // Shelf geometry
   const gap = 4;
-  const raw = order.reduce((a, i) => a + dims(i)[0] + gap, 0) + 30;
+  const raw = order.reduce((a, i) => a + dims(i)[0] + gap, 0) + 30 + LAMP_W + LAMP_GAP;
   const sc = Math.min(1.25, width / raw);
   const maxH = Math.max(...projects.map((_, i) => dims(i)[1])) * sc;
   const pos: { left: number; slot: number }[] = [];
-  let x = Math.max(0, (width - raw * sc) / 2);
+  const lampLeft = Math.max(0, (width - raw * sc) / 2);
+  let x = lampLeft + (LAMP_W + LAMP_GAP) * sc;
   order.forEach((bi, slot) => { pos[bi] = { left: x, slot }; x += (dims(bi)[0] + gap) * sc; });
 
   return (
@@ -126,6 +131,7 @@ export default function Library() {
 
         <div className="shelf" ref={shelfRef} style={{ height: maxH + 40 }}>
           <div className="board" />
+          <img className="shelflamp" src="/assets/lamp.png" alt="" aria-hidden style={{ left: lampLeft, width: LAMP_W * sc, height: LAMP_H * sc }} />
           {projects.map((p, i) => {
             const [w, h] = dims(i);
             const { left, slot } = pos[i];
