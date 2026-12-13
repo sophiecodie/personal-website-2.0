@@ -62,9 +62,6 @@ ol.exp .meta{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:
 .plan .area{position:absolute;font-family:var(--mono);font-size:10px;color:rgba(46,36,51,.38);transform:translate(-50%,-50%)}
 .plan .spike{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--cream);border:1px solid var(--rose);color:var(--rose);font-family:var(--display);font-size:14px;transition:background .25s,color .25s,box-shadow .25s}
 .plan .spike.on{background:var(--rose);color:var(--paper);box-shadow:0 0 0 8px rgba(176,96,122,.14)}
-/* the lamp: a prop on the stage plan and a fixture on the shelf, with a soft warm pool of light */
-.plan .lamp{position:absolute;transform:translate(-50%,-50%);width:8%;height:auto;pointer-events:none;
-  filter:drop-shadow(0 0 14px rgba(246,214,140,.55)) drop-shadow(0 6px 6px rgba(60,40,20,.18))}
 .plan .tech{position:absolute;left:0;bottom:-6px}
 @media (max-width:860px){.stagewrap{height:auto}.stagepanel{position:static;min-height:0}.stagegrid{grid-template-columns:minmax(0,1fr)}.plan{order:-1}}
 
@@ -127,6 +124,7 @@ ol.exp .meta{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:
 .book.hi{box-shadow:0 0 0 2px var(--cream),0 0 0 3.5px var(--rose)}
 .book.sel{box-shadow:0 0 0 2px var(--cream),0 0 0 3px var(--gold),0 14px 18px -12px rgba(40,25,15,.5)}
 .book:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+/* Sophie's lamp on the shelf, with a soft warm pool of light */
 .shelflamp{position:absolute;bottom:14px;pointer-events:none;transition:left .28s;
   filter:drop-shadow(0 0 18px rgba(246,214,140,.6)) drop-shadow(3px 0 3px rgba(40,25,15,.2))}
 .bookend{position:absolute;bottom:14px;width:12px;height:70px;background:linear-gradient(90deg,#b8955a,#d9bd85 40%,#9c7a45);border-radius:2px 2px 0 0;transition:left .28s}

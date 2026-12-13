@@ -47,8 +47,6 @@ export default function Experience() {
               <span className="lab big" style={{ left: "2.5%", top: "43%", transform: "translate(-50%,-50%) rotate(-90deg)" }}>Stage right</span>
               <span className="lab big" style={{ left: "97.5%", top: "43%", transform: "translate(-50%,-50%) rotate(90deg)" }}>Stage left</span>
               {AREAS.map(([n, x, y]) => <span key={n} className="area" style={{ left: `${x}%`, top: `${y}%` }}>{n}</span>)}
-              {/* set dressing: Sophie's hand-drawn lamp, lit, in the upstage right corner */}
-              <img className="lamp" src="/assets/lamp.png" alt="" aria-hidden style={{ left: "14%", top: "17.5%" }} />
               {roles.map((r, i) => (
                 <span key={r.title} className={`spike${i === active ? " on" : ""}`} style={{ left: `${r.x}%`, top: `${r.y}%` }} onPointerEnter={() => setActive(i)}>{i + 1}</span>
               ))}

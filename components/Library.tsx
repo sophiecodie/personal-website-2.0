@@ -19,7 +19,7 @@ const landed = LANDED.length === N ? LANDED : projects.map((_, i) => i);
 const key = (i: number) => projects[i].sort * 100 + i;
 const LIGHT = new Set(["#d9c7a8", "#c9a3a6"]);
 // Sophie's hand-drawn lamp stands at the left end of the shelf (unscaled px; the art is 311 × 597).
-const LAMP_H = 170;
+const LAMP_H = 210;
 const LAMP_W = Math.round((LAMP_H * 311) / 597);
 const LAMP_GAP = 18;
 
