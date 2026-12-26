@@ -56,9 +56,9 @@ The shapes of these entries are defined in `data/types.ts`.
 Add an entry to `data/projects.ts`. The fields that matter most:
 
 - `id`: a short slug. It also makes a deep link, so `/#book-folio` opens the Folio book.
-- `spine`: the short title printed on the book's spine.
+- `spine`: the hand-drawn spine: its image under `public/assets/books/` and the image's size in pixels. Draw new ones at the same scale as the others.
 - `sort`: the date as `year.month` (for example `2026.04`). This is what the sorting algorithms sort by.
-- `color`: the spine color as a hex value.
+- `color`: the drawn spine's main color as a hex value (the falling pages turn into it).
 - `image`: optional, a path under `public/`, such as `/assets/projects/folio.jpg`.
 
 Keep the *Reading & Writing* entry (`isReadingShelf: true`) last; it always shelves at the end.

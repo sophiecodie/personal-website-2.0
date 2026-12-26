@@ -12,7 +12,8 @@ export const NEUROBIOME_DEMO = "https://www.youtube.com/watch?v=CgUKoGj21uI";
 // The reading shelf must stay last.
 export const projects: Project[] = [
   {
-    id: "college-app-atlas", spine: "College App Atlas", title: "College App Atlas", year: "2026", sort: 2026.04, color: "#5b3a52",
+    id: "college-app-atlas", title: "College App Atlas", year: "2026", sort: 2026.04, color: "#734e8a",
+    spine: { src: "/assets/books/college-app-atlas.png", w: 128, h: 505 },
     tech: "web · Next.js, TypeScript, PostgreSQL, Claude & OpenAI APIs", context: "Personal project · launched April 2026",
     summary: "A full-stack web app where students brainstorm, draft and track their college applications and essays in one cozy place.",
     highlights: [
@@ -27,7 +28,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "purchase-intent", spine: "Shopping Intent ML", title: "Online Purchase Intent Prediction", year: "2026", sort: 2026.09, color: "#2f3a56",
+    id: "purchase-intent", title: "Online Purchase Intent Prediction", year: "2026", sort: 2026.09, color: "#2a344d",
+    spine: { src: "/assets/books/purchase-intent.png", w: 117, h: 446 },
     tech: "ml · Python, scikit-learn, pandas", context: "Catalyst Tech Society · team of 4 · Fall 2026",
     summary: "A Random Forest classifier that predicts whether an online shopping session ends in a purchase, trained on 12,000+ sessions.",
     highlights: [
@@ -41,7 +43,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "new-york-census", spine: "NY Census Line", title: "The New York Census Line", year: "2026", sort: 2026.10, color: "#8c3f45",
+    id: "new-york-census", title: "The New York Census Line", year: "2026", sort: 2026.10, color: "#79363c",
+    spine: { src: "/assets/books/new-york-census.png", w: 138, h: 536 },
     tech: "data · Python, JavaScript, D3, Census API, NYC Open Data", context: "Personal project · data visualization",
     summary: "New York City told through Census data on a subway map: each line is a topic, and each stop is one of the city’s 55 neighborhoods.",
     highlights: [
@@ -56,7 +59,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "folio", spine: "Folio", title: "Folio", year: "2026", sort: 2026.11, color: "#b08a4f",
+    id: "folio", title: "Folio", year: "2026", sort: 2026.11, color: "#9c7848",
+    spine: { src: "/assets/books/folio.png", w: 107, h: 468 },
     tech: "web · Next.js, TypeScript, Tailwind", context: "Personal project",
     summary: "Pinterest for all kinds of literature: news from across the political spectrum, fresh science preprints and pop culture in one visual feed.",
     highlights: [
@@ -70,7 +74,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "agent00hl7", spine: "Agent00HL7", title: "Agent00HL7", year: "2024", sort: 2024.06, color: "#3f5246",
+    id: "agent00hl7", title: "Agent00HL7", year: "2024", sort: 2024.06, color: "#005a46",
+    spine: { src: "/assets/books/agent00hl7.png", w: 133, h: 497 },
     tech: "ai · LLM agents, Reflexion, ICD-10", context: "SIIM Hackathon · 2nd place · with Alina Yang and Estella Yee",
     summary: "LLM agents rewrite radiology reports as patient-friendly letters, then check each letter against the original report’s ICD-10 codes.",
     highlights: [
@@ -86,7 +91,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "dream-team", spine: "Dream Team", title: "Dream Team", year: "2025", sort: 2025.06, color: "#9c5a43",
+    id: "dream-team", title: "Dream Team", year: "2025", sort: 2025.06, color: "#9a4812",
+    spine: { src: "/assets/books/dream-team.png", w: 122, h: 432 },
     tech: "ai · LLM agents, Model Context Protocol, DICOM MCP", context: "SIIM Hackathon · 2nd place · with Joey Hentel and Kurt Teichman",
     summary: "A team of LLM agents that reads a radiology report, finds the right specialist, and books the consultation.",
     highlights: [
@@ -101,7 +107,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "neurobiome", spine: "Neurobiome", title: "Neurobiome Navigator", year: "2025", sort: 2025.07, color: "#4f5d6b",
+    id: "neurobiome", title: "Neurobiome Navigator", year: "2025", sort: 2025.07, color: "#485e79",
+    spine: { src: "/assets/books/neurobiome.png", w: 113, h: 476 },
     tech: "ai · Streamlit, Pydantic AI, LangChain, MINERVA", context: "Mass General Brigham · research internship",
     summary: "An app that teaches patients and students how the gut and oral microbiome relate to Parkinson’s disease.",
     highlights: [
@@ -116,7 +123,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "reading", spine: "Reading & Writing", title: "Reading & Writing", year: "∞", sort: 9999, color: "#c9a3a6",
+    id: "reading", title: "Reading & Writing", year: "∞", sort: 9999, color: "#b79799",
+    spine: { src: "/assets/books/reading.png", w: 158, h: 562 },
     tech: "shelf · favorite books and written works", summary: "", highlights: [], links: [], isReadingShelf: true,
   },
 ];

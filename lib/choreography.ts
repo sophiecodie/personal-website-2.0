@@ -102,20 +102,38 @@ function dancerTarget(p,pts,box,ms){
 }
 function boxOf(el){const r=el.getBoundingClientRect(), s=Math.min(r.width,r.height);return {x:r.left+(r.width-s)/2,y:r.top+(r.height-s)/2,s};}
 
-/* falling sheets */
+/* falling sheets: Sophie's three hand-drawn papers, dealt out in turn and kept at the sizes they were drawn at */
+const PAPERS=[[509,876],[722,950],[309,812]].map(([w,h],i)=>{ const img=new Image(); img.src=`/assets/papers/paper-${i+1}.png`; return {img,w,h}; });
+const PAPER='242,238,228';
 const SHEETS=Array.from({length:14},(_,i)=>({x0:(i+.5)/14+rnd(-.03,.03),sp:rnd(.05,.11),ph:Math.random(),sz:rnd(.8,1.25),sw:rnd(.4,1),spin:rnd(.5,1.4),i}));
 let sheetT=[];
 // final resting place of each sheet on the contents stack; the last to arrive lies flat on top
 const LAND=SHEETS.map((_,i)=>{ const rank=(i*5)%14; const top=rank===13, second=rank===12, third=rank===11;
   return {d:rank/13, deg: top?0: second?-2.5: third?2: ((i*37)%9-4)*.9, ox: top?0: second?6: third?-8: ((i*53)%13-6)*1.6, oy: top?0: second?8: third?12: ((i*29)%11-5)*1.6}; });
 function mkSheet(x,y,rot,flip,w,h,extra){ const c=Math.cos(rot), sn=Math.sin(rot);
-  return {w,h,flip,...extra,map:(lx,ly)=>{lx*=flip;return [x+lx*c-ly*sn, y+lx*sn+ly*c];}}; }
+  return {x,y,c,sn,w,h,flip,...extra,map:(lx,ly)=>{lx*=flip;return [x+lx*c-ly*sn, y+lx*sn+ly*c];}}; }
+function traceSheet(sh,k=1){ // outline of the sheet, scaled by k
+  ctx.beginPath(); [[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].forEach(([u,v],j)=>{ const q=sh.map(u*sh.w*k,v*sh.h*k); j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); }); ctx.closePath();
+}
+function drawPaper(sh,i,a,buried=false){ // a buried sheet has another lying on it, so only its edges need drawing
+  const {img}=PAPERS[i%PAPERS.length]; if(a<=.01 || !img.complete || !img.naturalWidth) return;
+  ctx.save(); ctx.globalAlpha=a; ctx.imageSmoothingQuality='high'; ctx.transform(sh.c*sh.flip,sh.sn*sh.flip,-sh.sn,sh.c,sh.x,sh.y);
+  // once a sheet grows, its drawn edges are sliced off and kept thin, like the border of the contents page
+  const {w:iw,h:ih}=PAPERS[i%PAPERS.length], E=30, ex=E*sh.w/iw, ey=E*sh.h/ih, T=12;
+  if(ex<=T && ey<=T) ctx.drawImage(img,-sh.w/2,-sh.h/2,sh.w,sh.h);
+  else {
+    const dx=Math.min(ex,T), dy=Math.min(ey,T), L=-sh.w/2, t=-sh.h/2;
+    const cols=[[0,E,L,dx],[E,iw-2*E,L+dx,sh.w-2*dx],[iw-E,E,L+sh.w-dx,dx]], rows=[[0,E,t,dy],[E,ih-2*E,t+dy,sh.h-2*dy],[ih-E,E,t+sh.h-dy,dy]];
+    for(const [sx,sw,x,w] of cols) for(const [sy,shh,y,h] of rows) if(!buried || sw===E || shh===E) ctx.drawImage(img,sx,sy,sw,shh,x,y,w,h);
+  }
+  ctx.restore();
+}
 function computeSheets(sec, gather, r){
   const base=Math.min(W,1200)/1200, w0=Math.max(34,64*base);
   sheetT=SHEETS.map((s,i)=>{
     const fall=(s.ph + sec*s.sp)%1; let y=-H*.15 + fall*H*1.3, x=s.x0*W + Math.sin(sec*.7*s.sw+s.i)*W*.03;
     let rot=Math.sin(sec*.55+s.i*1.7)*.7, flip=Math.cos(sec*s.spin+s.i)*.85+(Math.cos(sec*s.spin+s.i)>=0?.15:-.15);
-    let w=w0*s.sz, h=w*1.3, ei=0;
+    const art=PAPERS[i%PAPERS.length]; let w=w0*s.sz*art.w/650, h=w*art.h/art.w, ei=0;
     if(gather>0 && r){
       const L=LAND[i]; ei=ease(clamp((gather - L.d*.55)/.45));
       const tx=r.left+r.width/2+L.ox, ty=r.top+r.height/2+L.oy;
@@ -123,7 +141,7 @@ function computeSheets(sec, gather, r){
       rot=lerp(rot,L.deg*Math.PI/180,ei) + Math.sin(Math.PI*ei)*.9*(i%2?1:-1);
       flip=lerp(flip,1,ei); w=lerp(w,r.width,ei); h=lerp(h,r.height,ei);
     }
-    return mkSheet(x,y,rot,flip,w,h,{ei,d:LAND[i].d});
+    return mkSheet(x,y,rot,flip,w,h,{i,ei,d:LAND[i].d});
   });
 }
 function rectPerimeter(per,w,h){const Lp=2*(w+h);let d=per*Lp;if(d<w)return[d,0];d-=w;if(d<h)return[w,d];d-=h;if(d<w)return[w-d,h];d-=w;return[0,h-d];}
@@ -179,14 +197,10 @@ function frame(ms){
     const a = s<2 ? clamp((s-1.55)*2.2) : clamp((3-s)/.12);
     if(a>0.01){
       const order=[...sheetT].sort((x,y)=>x.d-y.d);
-      for(const sh of order){
-        const c=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([u,v])=>sh.map(u*sh.w,v*sh.h));
+      for(const [n,sh] of order.entries()){
         ctx.save(); ctx.shadowColor=`rgba(70,45,30,${.16*a})`; ctx.shadowBlur=10+sh.ei*18; ctx.shadowOffsetY=5+sh.ei*8;
-        ctx.fillStyle=`rgba(255,252,246,${a})`; ctx.beginPath(); c.forEach((q,j)=>j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.fill(); ctx.restore();
-        ctx.strokeStyle=`rgba(58,40,62,${.18*a})`; ctx.lineWidth=1; ctx.beginPath();
-        const rows = sh.ei>.5 ? 12 : 5;
-        for(let r=0;r<rows;r++){ const y=(-.32+r*(.64/(rows-1)))*sh.h, a1=sh.map(-.32*sh.w,y), a2=sh.map((r===rows-1?.05:.32)*sh.w,y); ctx.moveTo(a1[0],a1[1]); ctx.lineTo(a2[0],a2[1]); }
-        ctx.stroke();
+        ctx.fillStyle=`rgba(${PAPER},${a})`; traceSheet(sh,.97); ctx.fill(); ctx.restore(); // casts the shadow; the drawing goes on top
+        drawPaper(sh,sh.i,a,sh.ei>=1 && order[n+1]?.ei>=1);
       }
     }
   }
@@ -210,12 +224,9 @@ function frame(ms){
       const hex=books[it.j].dataset.color||'#5b3a52', rr=parseInt(hex.slice(1,3),16), gg=parseInt(hex.slice(3,5),16), bb=parseInt(hex.slice(5,7),16);
       const m=clamp((ei-.55)/.4), a=1-ba2;
       if(a<=0.01) continue;
-      const c=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([u,v])=>sh.map(u*w,v*h));
       ctx.save(); ctx.shadowColor=`rgba(70,45,30,${.22*a})`; ctx.shadowBlur=18; ctx.shadowOffsetY=10;
-      ctx.fillStyle=`rgba(${lerp(255,rr,m)|0},${lerp(252,gg,m)|0},${lerp(246,bb,m)|0},${a})`;
-      ctx.beginPath(); c.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.fill(); ctx.restore();
-      if(m<.6){ ctx.strokeStyle=`rgba(58,40,62,${.16*a*(1-m/.6)})`; ctx.lineWidth=1; ctx.beginPath();
-        for(let q=0;q<10;q++){ const yy=(-.34+q*.075)*h, a1=sh.map(-.34*w,yy), a2=sh.map((q===9?.0:.34)*w,yy); ctx.moveTo(a1[0],a1[1]); ctx.lineTo(a2[0],a2[1]); } ctx.stroke(); }
+      ctx.fillStyle=`rgba(${lerp(242,rr,m)|0},${lerp(238,gg,m)|0},${lerp(228,bb,m)|0},${a})`; traceSheet(sh,lerp(.97,1,m)); ctx.fill(); ctx.restore();
+      drawPaper(sh,it.j,a*clamp(1-m/.6));
     }
   }
   const foil = (s>3.5 && s<4.55); cv.style.zIndex = (foil||peel) ? 2 : 0;

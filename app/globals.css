@@ -75,8 +75,10 @@ ol.exp .meta{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:
 
 /* contents */
 .contents{padding-block:90px 70px;display:flex;justify-content:center}
-.toc{position:relative;background:var(--paper);width:min(640px,100%);padding:48px 52px 40px;box-shadow:0 18px 40px -24px rgba(60,40,25,.45)}
-.toc::before,.toc::after{content:"";position:absolute;inset:0;background:var(--paper);z-index:-1;box-shadow:0 10px 24px -18px rgba(60,40,25,.4)}
+/* The stack: Sophie's hand-drawn paper (paper-2 without its writing); the edges are sliced so they keep their weight at any size */
+.toc,.toc::before,.toc::after{border:12px solid transparent;border-image:url(/assets/papers/paper-blank.png) 30 fill / 12px stretch}
+.toc{position:relative;width:min(640px,100%);padding:36px 40px 28px;box-shadow:0 18px 40px -24px rgba(60,40,25,.45)}
+.toc::before,.toc::after{content:"";position:absolute;inset:-12px;z-index:-1;box-shadow:0 10px 24px -18px rgba(60,40,25,.4)}
 .toc::before{transform:rotate(-2.5deg) translate(6px,8px)}
 .toc::after{transform:rotate(2deg) translate(-8px,12px)}
 .toc .eyebrow{text-align:center}
@@ -95,7 +97,7 @@ ol.exp .meta{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:
 .toc .portfolio-cta a:hover{background:var(--rose);transform:translateY(-1px)}
 .toc .portfolio-cta a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .toc .foot{margin-top:22px;text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
-@media (max-width:560px){.toc{padding:34px 22px 28px}.toc .tt small{display:none}.toc .tt{font-size:17px}}
+@media (max-width:560px){.toc{padding:22px 10px 16px}.toc .tt small{display:none}.toc .tt{font-size:17px}}
 
 /* act II: library */
 .libhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
@@ -112,15 +114,9 @@ ol.exp .meta{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:
 .status{min-height:1.6em}
 .shelf{position:relative;margin-top:10px}
 .board{position:absolute;left:-14px;right:-14px;bottom:0;height:14px;background:linear-gradient(#8a6a4e,#6c513b);border-radius:1px;box-shadow:0 10px 18px -10px rgba(60,40,20,.55)}
-.book{position:absolute;bottom:14px;border:0;padding:0;cursor:pointer;border-radius:2px 2px 0 0;transform-origin:50% 100%;
-  transition:left .28s cubic-bezier(.55,.05,.3,1),transform .45s cubic-bezier(.3,1.3,.5,1),box-shadow .2s,opacity .3s;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#f5ead6;font-family:var(--display);
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),2px 0 3px -1px rgba(40,25,15,.25)}
-.book::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.10) 22%,rgba(255,255,255,0) 45%,rgba(0,0,0,.16));pointer-events:none}
-.book .band{width:70%;height:7px;border-block:1px solid var(--foil);margin-top:12px;flex:none}
-.book .band.b{margin:0 0 4px}
-.book .t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:var(--fs,14px);font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:70%;font-variant:small-caps;text-shadow:0 1px 1px rgba(0,0,0,.18)}
-.book .y{font-family:var(--body);font-size:10px;letter-spacing:.1em;color:var(--foil);margin-bottom:8px}
+.book{position:absolute;bottom:14px;border:0;padding:0;background:none;cursor:pointer;border-radius:2px;transform-origin:50% 100%;
+  transition:left .28s cubic-bezier(.55,.05,.3,1),transform .45s cubic-bezier(.3,1.3,.5,1),box-shadow .2s,opacity .3s}
+.book img{display:block;width:100%;height:100%;filter:drop-shadow(2px 0 2px rgba(40,25,15,.25))}
 .book.hi{box-shadow:0 0 0 2px var(--cream),0 0 0 3.5px var(--rose)}
 .book.sel{box-shadow:0 0 0 2px var(--cream),0 0 0 3px var(--gold),0 14px 18px -12px rgba(40,25,15,.5)}
 .book:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
@@ -128,6 +124,8 @@ ol.exp .meta{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:
 .shelflamp{position:absolute;bottom:14px;pointer-events:none;transition:left .28s;
   filter:drop-shadow(0 0 18px rgba(246,214,140,.6)) drop-shadow(3px 0 3px rgba(40,25,15,.2))}
 .bookend{position:absolute;bottom:14px;width:12px;height:70px;background:linear-gradient(90deg,#b8955a,#d9bd85 40%,#9c7a45);border-radius:2px 2px 0 0;transition:left .28s}
+.shelfnote{margin:14px 0 0;text-align:right;font-family:var(--display);font-size:16px;color:var(--ink-soft)}
+.shelfnote + .detail{margin-top:24px}
 .detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start;margin-top:46px;padding-top:28px;border-top:1px solid var(--rule)}
 .detail .num{font-family:var(--display);font-size:64px;line-height:.8;color:var(--gold)}
 .detail h3{font-size:clamp(28px,3.4vw,40px);line-height:1.05}

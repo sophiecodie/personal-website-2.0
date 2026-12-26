@@ -2,11 +2,11 @@ export type Link = { label: string; href: string };
 
 export type Project = {
   id: string; // used for #book-<id> deep links
-  spine: string; // short title printed on the book spine
   title: string;
   year: string;
   sort: number; // year.month, used by the shelf sort
-  color: string; // spine color (hex)
+  color: string; // the drawn spine's main color (hex), so the falling pages turn into it
+  spine: { src: string; w: number; h: number }; // hand-drawn spine under /public, with its size in px
   tech: string;
   context?: string;
   summary: string;

@@ -1,23 +1,23 @@
 "use client";
-import { CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { projects } from "@/data/projects";
 import { recordSort, type SortMethod } from "@/lib/sorting";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import BookDetail from "./BookDetail";
 import { scrollToEl } from "./SmoothScroll";
 
-// Spine sizes [width, height] in px before scaling, the order the pages "landed" in, and their resting tilt.
-const DIMS: [number, number][] = [[48, 200], [44, 176], [52, 212], [40, 184], [50, 196], [46, 170], [42, 188], [60, 222]];
+// Sophie's hand-drawn spines share one scale, so they keep the sizes they were drawn at relative to each other.
+const SPINE_SCALE = 0.395;
+// The order the pages "landed" in, and their resting tilt.
 const LANDED = [3, 7, 0, 5, 2, 6, 1, 4];
 const TILT = [-4, 3, -2, 6, -5, 2, -3, 4];
 const METHODS: { id: SortMethod; label: string }[] = [
   { id: "insertion", label: "Insertion" }, { id: "merge", label: "Merge" }, { id: "quick", label: "Quick" }, { id: "bubble", label: "Bubble" },
 ];
 const N = projects.length;
-const dims = (i: number) => DIMS[i % DIMS.length];
+const dims = (i: number) => [projects[i].spine.w * SPINE_SCALE, projects[i].spine.h * SPINE_SCALE];
 const landed = LANDED.length === N ? LANDED : projects.map((_, i) => i);
 const key = (i: number) => projects[i].sort * 100 + i;
-const LIGHT = new Set(["#d9c7a8", "#c9a3a6"]);
 // Sophie's hand-drawn lamp stands at the left end of the shelf (unscaled px; the art is 311 × 597).
 const LAMP_H = 210;
 const LAMP_W = Math.round((LAMP_H * 311) / 597);
@@ -135,26 +135,21 @@ export default function Library() {
           {projects.map((p, i) => {
             const [w, h] = dims(i);
             const { left, slot } = pos[i];
-            const light = LIGHT.has(p.color);
             const tilt = TILT[slot % TILT.length];
-            const short = w * sc < 34 && /^\d{4}$/.test(p.year);
             const style = {
-              background: p.color, color: light ? "#3a2b30" : "#f5ead6",
-              "--foil": light ? "#8a6a3a" : "#d4b77c", "--fs": `${Math.max(12, Math.min(18, w * sc * 0.38))}px`,
               width: w * sc, height: h * sc, left,
               transform: sorted ? "none" : `rotate(${tilt}deg) translateY(${Math.abs(tilt) * 0.6}px)`,
-            } as CSSProperties;
+            };
             return (
               <button key={p.id} type="button" data-i={i} data-slot={slot} data-color={p.color} aria-label={`${p.title}, ${p.year}`}
                 className={`book${hi.includes(i) ? " hi" : ""}${i === sel && sorted ? " sel" : ""}`} style={style} onClick={() => setSel(i)}>
-                <span className="band" />
-                <span className="t">{p.spine}</span>
-                <span className="y">{short ? `’${p.year.slice(2)}` : p.year}</span>
+                <img src={p.spine.src} alt="" draggable={false} />
               </button>
             );
           })}
           <div className="bookend" id="bookend" style={{ left: x, height: 70 * sc }} />
         </div>
+        <p className="shelfnote">Library hand-drawn by me</p>
 
         <BookDetail key={sel} project={projects[sel]} number={sel + 1} />
       </div>
