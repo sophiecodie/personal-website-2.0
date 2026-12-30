@@ -8,9 +8,9 @@ declare global {
   interface Window { __lenis?: Lenis | null }
 }
 
-/** Scrolls an element into view, through Lenis when it is running. */
-export function scrollToEl(el: Element) {
-  if (window.__lenis) window.__lenis.scrollTo(el as HTMLElement, { duration: 1.4, offset: -60 });
+/** Scrolls an element to just below the top (offset leaves room for the nav), through Lenis when it is running. */
+export function scrollToEl(el: Element, offset = -60) {
+  if (window.__lenis) window.__lenis.scrollTo(el as HTMLElement, { duration: 1.4, offset });
   else el.scrollIntoView({ behavior: "smooth" });
 }
 

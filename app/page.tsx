@@ -26,7 +26,7 @@ export default function Home() {
         <div className="in">
           <footer>
             <p className="theme-note">
-              The theme of this site is inspired by my love for dancing, reading, and building.
+              The theme of this site is inspired by my love for dancing, reading, and building. I drew the library by hand.
             </p>
             © 2026 Sophie Shih · Particles, poses and sorting written by hand. New York · Durham.
           </footer>

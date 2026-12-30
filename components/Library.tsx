@@ -22,6 +22,8 @@ const key = (i: number) => projects[i].sort * 100 + i;
 const LAMP_H = 210;
 const LAMP_W = Math.round((LAMP_H * 311) / 597);
 const LAMP_GAP = 18;
+// Room left above the shelf (nav included) when a link opens a book.
+const SHELF_TOP = 100;
 
 /** Act II: projects as books. Pick a sort; the shelf replays it once, then rests. */
 export default function Library() {
@@ -52,8 +54,8 @@ export default function Library() {
     const i = projects.findIndex((p) => p.id === m[1]);
     if (i < 0) return;
     setSel(i);
-    const lib = document.getElementById("library");
-    if (lib) scrollToEl(lib);
+    // Stop at the shelf rather than the section heading, so the project's blurb below it is in view too.
+    if (shelfRef.current) scrollToEl(shelfRef.current, -SHELF_TOP);
   }, []);
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -129,7 +131,7 @@ export default function Library() {
           </div>
         </div>
 
-        <div className="shelf" ref={shelfRef} style={{ height: maxH + 40 }}>
+        <div className="shelf" ref={shelfRef} style={{ height: maxH + 40, scrollMarginTop: SHELF_TOP }}>
           <div className="board" />
           <img className="shelflamp" src="/assets/lamp.png" alt="" aria-hidden style={{ left: lampLeft, width: LAMP_W * sc, height: LAMP_H * sc }} />
           {projects.map((p, i) => {
